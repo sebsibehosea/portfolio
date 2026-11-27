@@ -7,36 +7,63 @@
 <meta name="theme-color" content="#ffffff">
 <title>Hosea Sebsibe | DevOps Engineer &amp; Full-Stack Developer</title>
 <style>
-:root { color-scheme: light; --text: #222; --muted: #555; --line: #ddd; }
+:root {
+  color-scheme: light;
+  --ink: #181818;
+  --muted: #555;
+  --line: #ddd;
+  --surface: #f5f5f5;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: var(--text); font: 1rem/1.65 system-ui, sans-serif; }
-a { color: inherit; text-underline-offset: .22em; overflow-wrap: anywhere; }
+body { margin: 0; color: var(--ink); background: #fff; font: 1rem/1.6 system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .25em; }
 a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { line-height: 1.2; }
-h1 { font-size: clamp(2.6rem, 7vw, 4rem); letter-spacing: -.05em; }
-h2 { font-size: 1.65rem; letter-spacing: -.03em; margin-bottom: 1.15rem; }
-h3 { font-size: 1.06rem; }
-p { max-width: 65ch; }
-.wrap { width: min(46rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3 { line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -.085em; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); letter-spacing: -.06em; }
+h3 { font-size: 1.25rem; letter-spacing: -.03em; }
+p { max-width: 64ch; }
+.wrap { width: min(70rem, 100% - clamp(2rem, 8vw, 7rem)); margin-inline: auto; }
 .skip { position: absolute; top: .5rem; left: .5rem; background: #fff; padding: .5rem; transform: translateY(-150%); }
 .skip:focus { transform: none; }
-.bar, nav, .contact-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.15rem; }
-.bar { justify-content: space-between; padding-block: 1rem; }
-.brand { font-weight: 700; }
+.bar, nav, .actions, .contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.25rem; }
+.bar { justify-content: space-between; min-height: 4.5rem; padding-block: .75rem; }
+.brand { font-weight: 750; }
 .brand, nav a { text-decoration: none; }
 nav a:hover { text-decoration: underline; }
-nav, footer { color: var(--muted); font-size: .95rem; }
-header { border-bottom: 1px solid var(--line); }
-.hero { padding-block: clamp(3rem, 8vw, 5.5rem); }
-.role { font-size: 1.15rem; font-weight: 600; margin-top: .65rem; }
-.location, .date { color: var(--muted); font-size: .95rem; }
-.lead { margin-top: 1.25rem; }
-.section { border-top: 1px solid var(--line); padding-block: 2rem; }
-.project + .project, .entry + .entry, .stack + .stack { margin-top: 1.25rem; }
-.project p, .entry p, .stack p { margin-top: .3rem; }
-footer { border-top: 1px solid var(--line); }
+nav, .location, .date, .meta, footer { color: var(--muted); font-size: .9rem; }
+header, footer { border-top: 1px solid var(--line); }
+header { border-top: 0; border-bottom: 1px solid var(--line); }
+.hero { padding-block: clamp(3rem, 7vw, 6.25rem); }
+.location { display: flex; align-items: center; gap: .65rem; font-weight: 600; margin-bottom: .85rem; }
+.location::before { content: ""; width: 1.5rem; border-top: 1px solid currentColor; }
+.hero-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; margin-top: clamp(1.2rem, 3vw, 2.2rem); }
+.role { font-size: clamp(1.2rem, 2.7vw, 1.65rem); font-weight: 650; letter-spacing: -.03em; line-height: 1.3; }
+.lead { color: var(--muted); }
+.actions { margin-top: 1.2rem; }
+.button { display: inline-block; padding: .65rem 1.1rem; border: 1px solid var(--ink); border-radius: .35rem; text-decoration: none; font-weight: 650; }
+.button:hover { text-decoration: underline; }
+.primary { background: var(--ink); color: #fff; }
+.section { border-top: 1px solid var(--line); padding-block: clamp(2.3rem, 5vw, 4rem); }
+.section h2 { margin-bottom: 1.4rem; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; background: var(--surface); padding: clamp(1.2rem, 4vw, 2.5rem); border-radius: .7rem; }
+.feature h3 { font-size: clamp(1.55rem, 3.5vw, 2.45rem); margin-top: .4rem; }
+.feature p, .project p, .entry p, .stack p { color: var(--muted); }
+.project-grid, .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: .8rem; }
+.project { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; padding: clamp(1rem, 3vw, 1.55rem); border: 1px solid var(--line); border-radius: .7rem; }
+.project .source { margin-top: auto; font-weight: 650; font-size: .9rem; }
+.entry { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: .35rem 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.entry p { margin-top: .3rem; }
+.stack { padding: .95rem 0; border-top: 1px solid var(--line); }
+.stack p { margin-top: .4rem; }
+.contact-links { margin-top: 1rem; }
+.contact-links a { overflow-wrap: anywhere; }
+@media (max-width: 42rem) {
+  .hero-details, .feature, .project-grid, .skills-grid, .entry { grid-template-columns: 1fr; }
+  .bar { align-items: flex-start; flex-direction: column; }
+}
 </style>
 </head>
 <body>
@@ -51,46 +78,69 @@ footer { border-top: 1px solid var(--line); }
 </header>
 <main id="main">
   <section class="wrap hero" id="home" aria-labelledby="title">
-    <h1 id="title">Hosea Sebsibe</h1>
-    <p class="role">DevOps Engineer &amp; Full-Stack Developer</p>
     <p class="location">Addis Ababa, Ethiopia</p>
-    <p class="lead">I work at Quantum Technologies, where I deploy and maintain Spring Boot services for digital lending platforms. I also build web apps and APIs with React and Node.js.</p>
+    <h1 id="title">Hosea Sebsibe</h1>
+    <div class="hero-details">
+      <p class="role">DevOps Engineer<br>Full-Stack Developer</p>
+      <div>
+        <p class="lead">I work at Quantum Technologies, where I deploy and maintain Spring Boot services for digital lending platforms. I also build web apps and APIs with React and Node.js.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View my work</a>
+          <a href="#contact">Contact me</a>
+        </div>
+      </div>
+    </div>
   </section>
   <section class="wrap section" id="projects">
-    <h2>Projects</h2>
-    <div>
+    <h2>Selected work</h2>
+    <article class="feature">
+      <div>
+        <p class="meta">Quantum Technologies</p>
+        <h3>Digital lending deployments</h3>
+      </div>
+      <p>I deploy Spring Boot services that handle loans, authentication, and messaging for Ethiopian banks. I help move releases through development, user acceptance testing, and production, and troubleshoot container, network, and application issues.</p>
+    </article>
+    <div class="project-grid">
       <article class="project">
-        <h3><a href="https://github.com/sebsibehosea/express-sequelize-store">Express Sequelize Store</a></h3>
-        <p>An e-commerce API for products, categories, carts, orders, and users. Built with Express, PostgreSQL, and Sequelize.</p>
+        <h3>Express Sequelize Store</h3>
+        <p>An e-commerce API for products, categories, carts, orders, and users.</p>
+        <p class="meta">Express · PostgreSQL · Sequelize</p>
+        <a class="source" href="https://github.com/sebsibehosea/express-sequelize-store" aria-label="Source code for Express Sequelize Store">View source</a>
       </article>
       <article class="project">
-        <h3><a href="https://github.com/sebsibehosea/juweria-empowerment-ngo">Juweria Empowerment NGO</a></h3>
-        <p>A website for Juweria Empowerment NGO, with a React frontend and a Node.js backend.</p>
+        <h3>Juweria Empowerment NGO</h3>
+        <p>An organization profile site with separate frontend and backend repositories.</p>
+        <p class="meta">React · TypeScript · Node.js</p>
+        <a class="source" href="https://github.com/sebsibehosea/juweria-empowerment-ngo" aria-label="Source code for Juweria Empowerment NGO">View source</a>
       </article>
       <article class="project">
-        <h3><a href="https://github.com/sebsibehosea/food-delivery-api">Food Delivery API</a></h3>
-        <p>A REST API for a food delivery app, written in JavaScript.</p>
+        <h3>Food Delivery API</h3>
+        <p>A backend API for a food delivery app.</p>
+        <p class="meta">JavaScript · Node.js · REST</p>
+        <a class="source" href="https://github.com/sebsibehosea/food-delivery-api" aria-label="Source code for Food Delivery API">View source</a>
       </article>
       <article class="project">
-        <h3><a href="https://github.com/sebsibehosea/bfh_mern">MERN Stack Application</a></h3>
+        <h3>MERN Stack Application</h3>
         <p>A web app built with MongoDB, Express, React, and Node.js.</p>
+        <p class="meta">MongoDB · Express · React · Node.js</p>
+        <a class="source" href="https://github.com/sebsibehosea/bfh_mern" aria-label="Source code for MERN Stack Application">View source</a>
       </article>
     </div>
   </section>
   <section class="wrap section" id="experience">
     <h2>Experience &amp; education</h2>
-    <article class="entry"><p class="date">Jul 2025 – Present</p><h3>DevOps Engineer · Quantum Technologies</h3><p>I build GitLab and Jenkins pipelines, deploy Docker containers across development, testing, and production, and help troubleshoot Linux and application issues. I use Prometheus and Grafana to monitor services.</p></article>
-    <article class="entry"><p class="date">Jan 2025 – Jul 2025</p><h3>Data Encoder · Oyes Foreign Employment Agency</h3><p>Managed the agency’s system and database.</p></article>
-    <article class="entry"><p class="date">Jun 2025 – Nov 2025</p><h3>Full-Stack Development · Addis Ababa University</h3><p>Studied frontend and backend development, databases, DevSecOps, and application deployment.</p></article>
-    <article class="entry"><p class="date">Jan 2021 – Feb 2025</p><h3>Bachelor’s in Computer Science · Unity University</h3></article>
+    <article class="entry"><p class="date">Jul 2025 – Present</p><div><h3>DevOps Engineer · Quantum Technologies</h3><p>I build GitLab and Jenkins pipelines, deploy Docker containers across development, testing, and production, and help troubleshoot Linux and application issues. I use Prometheus and Grafana to monitor services.</p></div></article>
+    <article class="entry"><p class="date">Jan 2025 – Jul 2025</p><div><h3>Data Encoder · Oyes Foreign Employment Agency</h3><p>Managed the agency’s system and database.</p></div></article>
+    <article class="entry"><p class="date">Jun 2025 – Nov 2025</p><div><h3>Full-Stack Development · Addis Ababa University</h3><p>Studied frontend and backend development, databases, DevSecOps, and application deployment.</p></div></article>
+    <article class="entry"><p class="date">Jan 2021 – Feb 2025</p><div><h3>Bachelor’s in Computer Science · Unity University</h3></div></article>
   </section>
   <section class="wrap section" id="about">
     <h2>About me</h2>
-    <p>I studied computer science at Unity University and completed full-stack development training at Addis Ababa University.</p>
+    <p>I’m a computer science graduate based in Addis Ababa. I enjoy working across the stack, from writing an API to figuring out why a deployment failed.</p>
   </section>
   <section class="wrap section" id="skills">
     <h2>Tools &amp; technologies</h2>
-    <div>
+    <div class="skills-grid">
       <div class="stack"><h3>Delivery &amp; operations</h3><p>Git, GitLab CI/CD, Jenkins, Docker, Docker Compose, Linux, Bash, Nginx, Prometheus, Grafana, Ansible</p></div>
       <div class="stack"><h3>Frontend</h3><p>React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML, CSS</p></div>
       <div class="stack"><h3>Backend &amp; data</h3><p>Spring Boot, Node.js, Express, Python, Django, FastAPI, PostgreSQL, MongoDB</p></div>
